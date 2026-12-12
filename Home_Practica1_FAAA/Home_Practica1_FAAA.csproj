@@ -9,14 +9,31 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Imagenes\diablo.webp" />
+    <None Remove="Imagenes\hearthstone.webp" />
+    <None Remove="Imagenes\hots.webp" />
+    <None Remove="Imagenes\overwatch.webp" />
+    <None Remove="Imagenes\starcraft.webp" />
+    <None Remove="Imagenes\warcraft.webp" />
     <None Remove="Imagenes\wow_boa.webp" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="System.Speech" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Catalogo.Componentes\Catalogo.Componentes.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Imagenes\diablo.webp" />
+    <Resource Include="Imagenes\hearthstone.webp" />
+    <Resource Include="Imagenes\hots.webp" />
+    <Resource Include="Imagenes\overwatch.webp" />
+    <Resource Include="Imagenes\starcraft.webp" />
+    <Resource Include="Imagenes\warcraft.webp" />
     <Resource Include="Imagenes\wow_boa.webp">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

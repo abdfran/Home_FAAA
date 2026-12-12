@@ -1,0 +1,45 @@
+﻿<Window x:Class="Home_Practica1_FAAA.CarritoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Carrito de la Compra" Height="420" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#1E2328">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="TU CARRITO DE COMPRA" Foreground="#00A4E4" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Lista de juegos añadidos -->
+        <ListBox x:Name="lstCarrito" Grid.Row="1" Background="#15181C" Foreground="White" BorderBrush="#3A3F48" FontSize="13" Padding="5">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <TextBlock Text="{Binding Titulo}" FontWeight="Bold" Width="220"/>
+                        <TextBlock Text="{Binding Plataforma}" Foreground="#8A929A" Width="100"/>
+                        <TextBlock Text="{Binding Precio, StringFormat={}{0:F2} €}" Foreground="#00A4E4" FontWeight="Bold"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Total -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,15">
+            <TextBlock Text="TOTAL: " Foreground="White" FontSize="16" FontWeight="Bold"/>
+            <TextBlock x:Name="txtTotal" Text="0,00 €" Foreground="#00A4E4" FontSize="16" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Botones de acción -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnQuitar" Content="Quitar seleccionado" Background="#2A2F3A" Foreground="White" Padding="10,6" Margin="0,0,10,0" BorderThickness="0" Click="btnQuitar_Click"/>
+            <Button x:Name="btnVaciar" Content="Vaciar carrito" Background="#8B2635" Foreground="White" Padding="10,6" Margin="0,0,10,0" BorderThickness="0" Click="btnVaciar_Click"/>
+            <Button x:Name="btnCerrar" Content="Seguir comprando" Background="#00A4E4" Foreground="White" FontWeight="Bold" Padding="12,6" BorderThickness="0" Click="btnCerrar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
